@@ -1,6 +1,6 @@
 # Project Phoenix User Guide
 
-Project Phoenix keeps Vitruvian V-Form Trainer and Trainer+ machines usable with a community-built Android and iOS app. This wiki is written for app users and reflects the current public release, **v0.9.1 - Stability, Diagnostics, and Integration Sync**, published May 25, 2026.
+Project Phoenix keeps Vitruvian V-Form Trainer and Trainer+ machines usable with a community-built Android and iOS app. This wiki is written for app users and reflects the current public release, **v0.9.6**, published July 16, 2026. Merged-but-unreleased improvements are identified separately.
 
 ## Supported Devices
 
@@ -31,14 +31,13 @@ You need a phone or tablet with Bluetooth Low Energy. Android users need Android
 
 See [[First-Workout]] for the first full workout flow.
 
-## What Is New In v0.9.1
+## What Is New
 
-- Launch Pad redesign for faster access to Just Lift, Single Exercise, Routines, Training Cycles, 1RM assessment, and recent activity replay.
-- Echo and TUT stability fixes, including corrected Echo defaults and packet layout behavior.
-- BLE diagnostics, machine fault decoding, connection logs, replay navigation, and diagnostic export text.
-- Expanded Hevy, Liftosaur, Health, Phoenix Portal, and Strong-compatible CSV integration surfaces.
-- Smart Insights and readiness fixes, richer history/PR analytics, and expanded regression coverage.
-- Android cue-audio reliability, bodyweight volume fixes, routine auto-start fixes, and dynamic percent-of-PR routine weight fixes.
+The complete feature list is now in [[What's New]].
+
+- **v0.9.6:** Profile tab, per-profile training preferences, Exercise Insights, and clearer set-type labels.
+- **v0.9.2–v0.9.5:** Equipment Rack, health integration improvements, velocity-estimated 1RM, bodyweight handling, Just Lift modes, routine controls, themes, and optional VBT verbal feedback.
+- **Merged after v0.9.6:** repeatable routine sets, in-workout exercise history, and a previously-completed exercise filter. These are not yet a tagged release.
 
 ## Main Guides
 

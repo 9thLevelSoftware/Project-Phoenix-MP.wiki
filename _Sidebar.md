@@ -1,6 +1,7 @@
 ## Project Phoenix
 
 - [[Home]]
+- [[What's New]]
 
 ## Start Here
 

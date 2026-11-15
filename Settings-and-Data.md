@@ -1,94 +1,81 @@
 # Settings And Data
 
-Settings controls app behavior, account sync, integrations, diagnostics, preferences, backup/restore, and destructive data actions.
+Use **Profile** for the active person's training preferences and **Settings** for device-wide appearance, connections, backups, and diagnostics. These instructions follow the current mobile source; see [[What's New]] for release availability.
 
-## Units And Training Preferences
+## Profile Preferences
 
-Settings includes:
+Select the correct profile before changing training preferences. Under **Profile → Preferences**:
 
-- **Weight Unit**: kg or lbs.
-- **Weight Increment**: how much each weight step changes.
-- **Body Weight**: used to estimate volume for bodyweight exercises.
-- **Summary Countdown**: post-set summary/autoplay behavior.
-- **Autostart Countdown**: countdown behavior before sets.
-- **Motion Start**: motion-triggered start behavior where supported.
-- **Auto-Start Routine**: skip routine overview and enter the first set when ready.
-- **Velocity-Based Training**: velocity-loss threshold and optional auto-end behavior.
+- **Measurements**: weight unit, weight increment, and body weight. Body weight contributes to bodyweight-exercise volume estimates.
+- **Workout Behavior**: set-summary behavior, autostart countdown, Auto-Start Routine, Motion Start, workout beeps, audio rep counter, countdown beeps, rep-completion sound, gamification, weight suggestions, and voice stop.
+- **Equipment Rack**: manage the accessories used when configuring exercise loads.
+- **Custom Equipment**, when available: manage your own equipment labels. Update all devices before editing custom-equipment exercises; older versions can interpret them differently.
+- **LED**: choose the trainer lighting scheme; connection-dependent controls require a connected trainer.
+- **Velocity-Based Training**: enable VBT, choose a velocity-loss threshold, optional automatic set ending, and the default scaling basis for routine weights.
+- **Safety**: enter, save, and calibrate the voice-stop safe word.
 
-## Appearance And Language
+Voice stop is an additional aid, not your only way to stop a set. Speech recognition and surrounding noise affect detection.
 
-Appearance controls include:
+## Appearance, Language, And Video
 
-- Dark mode.
-- Dynamic color when available.
-- Color scheme.
-- Language selection.
+In **Settings**, choose System, Light, or Dark theme, a color scheme, and dynamic color where available. Supported language choices are English, Dutch, German, Spanish, and French.
 
-Language options shown by the app include English, Dutch, French, German, and Spanish.
+**Video Behavior** controls exercise videos. **Refresh wger catalog** refreshes the external exercise catalog; a failed refresh is reported in the app.
 
 ## Audio
 
-Audio controls include:
-
-- Audio rep counter.
-- Countdown beeps.
-- Rep sounds.
-- Test sounds.
-
-v0.9.1 restores Android workout cue-audio routing and release packaging reliability.
-
-## Voice Emergency Stop
-
-Settings includes a voice emergency stop option with:
-
-- Enable/disable toggle.
-- Safe word entry.
-- Calibration flow.
-
-Use this as an additional safety feature, not as your only way to stop a set. Hardware and OS speech recognition can vary by environment.
+Enable workout sounds in **Profile → Workout Behavior**. **Settings → Test Sounds** tests the current sounds; numbered spoken counts require **Audio rep counter** in the profile. Check media volume as well as the app controls.
 
 ## Cloud Sync And Integrations
 
-Settings links to:
+**Settings → Cloud Sync → Link Portal Account** opens account and sync controls. **Integrations** opens Health apps, Hevy, Liftosaur, and CSV tools. See [[Integrations-and-Sync]] for what each connection does and does not preserve.
 
-- **Cloud Sync** for Phoenix Portal login.
-- **Integrations** for Health apps, Hevy, Liftosaur, and Strong-compatible CSV.
+## Backup Before Reinstalling Or Switching Devices
 
-See [[Integrations-and-Sync]] for the provider-specific behavior.
+A portal sync is not a substitute for a full file backup. In **Settings → Data Management**:
 
-## Backup And Restore
+1. Choose **Backup Location** using **Change Location**, or retain the displayed default.
+2. Decide whether to enable **Include raw telemetry**. It makes files much larger. Workouts, reps, records, and Polar summaries are included without it; detailed samples require it.
+3. Choose **Backup All Data**, then **Save** or **Share**.
+4. Check the success result and keep a copy outside the app's storage before uninstalling or replacing the phone.
 
-Project Phoenix stores workout data locally on your device. Use backup before switching devices, reinstalling, or testing major changes.
+A full export includes workout history, routines, cycles, achievements, profiles, notes, and settings. It excludes authentication/session tokens, Supabase configuration, and keystore data. Keep these personal-data files private. Machine Diagnostics exports are troubleshooting snapshots, not restorable training backups.
 
-Backup tools include:
+### Automatic Backups And Locations
 
-- **Auto-Backup Workouts**.
-- **Backup Location**.
-- **Open Backup Folder**.
-- **Backup All Data**.
-- **Restore from Backup**.
+**Auto-Backup Workouts & Routines** saves completed single workouts and routines to local backup files. This is different from explicitly exporting all data.
 
-Default backup location:
+- **Android 10 and newer:** default is `Downloads/PhoenixBackups`.
+- **Android 8–9:** default is app-specific storage (`Android/data/.../files/Documents/PhoenixBackups`), which is removed on uninstall. Copy/share backups elsewhere first.
+- **iOS:** default is the app's `Documents/PhoenixBackups`. Copy/share a backup outside the app before removing it.
 
-- Android: Downloads/PhoenixBackups.
-- iOS: app documents/files location exposed by iOS sharing.
+Custom destinations depend on the platform picker and retained folder access. Use **Open Backup Folder** where available and check the displayed destination after a storage or permission change.
 
-Custom backup destinations are supported where the platform picker allows them.
+### Restore
 
-Backups can include:
+1. Use a compatible app version, preferably the current release, on the destination device.
+2. Open **Settings → Data Management → Restore from Backup → Select File**.
+3. Select the backup and let the import finish.
+4. Review **Imported**, **Already present**, **Failed**, and **Repaired references** in the result. A completed dialog does not mean every record imported successfully.
+5. Check the correct profile, history, routines, and cycles before discarding the original backup.
 
-- Workout sessions and metrics.
-- Routines, routine groups, routine exercises, and supersets.
-- Personal records.
-- Training cycles, days, progress, and progression events.
-- Profiles.
-- Session notes.
-- Badges, streak history, and gamification stats.
+Restore imports new records rather than replacing existing ones. A newer backup may not be compatible with an older app. Authentication is not restored: reconnect services separately. See [[Integrations-and-Sync]] for Polar telemetry and Intervals.icu exclusions.
 
-Restore validates backup compatibility and imports known entities. A backup from a newer app version may not restore into an older build.
+## Routine CSV: Export, Edit, And Import
+
+Routine CSV is different from the Strong/Hevy **workout-history** CSV under Integrations. It transfers routine definitions, not your complete training history.
+
+1. Open **Daily Routines**, open a routine card's overflow menu, and choose **Export CSV**. Save the file using the platform picker.
+2. If editing in a spreadsheet, preserve the version marker, headers, exercise identifiers, and list separators. Routine CSV weights are **kilograms per cable**, regardless of your display unit. Start from an exported file rather than inventing a header.
+3. In **Daily Routines**, choose the import/upload control labeled **Import routines from CSV** and select the file.
+4. Review each routine, exercise/set counts, and any problems. Fix reported file errors before selecting it again.
+5. If routines match existing ones, choose **Import them as copies** or **Replace the existing routines**. Back up before choosing replacement. Check the preview again if it says your routines changed.
+6. Select **Import** and verify the imported count and resulting routines before starting a workout.
+
+Current exports use Phoenix routine CSV v2; imports accept v1 and v2. V2 supports advanced settings such as warmups, percent-of-PR targets, timed/drop sets, and Echo configuration. Older v1-only apps cannot read v2. Equipment-rack references are local identifiers, not an exported rack catalog: review accessories on the destination device. Files are limited to 2 MB, 2,000 rows, and 50 routines. CSV is not a replacement for a full JSON backup.
 
 ## Delete Data
 
-**Delete All Workouts** is destructive. Back up first if you might need the data later.
+**Delete All Workouts** targets the profile named in its confirmation dialog. It permanently deletes that profile's workout history and cannot be undone in the app. Back up first and verify the profile before confirming.
 
-Uninstalling the app can also remove local app data. Platform backup behavior varies, so do not rely on uninstall/reinstall preserving your training history.
+Uninstalling can remove local app data and app-storage backups. Do not rely on reinstalling or portal sync to recover everything.

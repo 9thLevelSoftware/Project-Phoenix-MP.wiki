@@ -24,7 +24,7 @@ Common use:
 
 ## TUT
 
-Time Under Tension focuses on controlled tempo. v0.9.1 includes fixes to the TUT packet behavior that previously caused unreliable TUT/Eccentric behavior.
+Time Under Tension is intended for controlled movement with sustained resistance.
 
 Common use:
 
@@ -54,7 +54,7 @@ Common use:
 
 ## Echo
 
-Echo adapts resistance to your output. v0.9.1 aligns Echo defaults with official app behavior and fixes Echo duration generation.
+Echo adapts resistance to your output instead of using a fixed programmed working weight.
 
 Echo levels:
 
@@ -69,10 +69,13 @@ Echo eccentric load options shown in the app include:
 - 50%
 - 75%
 - 100%
+- 110%
 - 120%
+- 130%
+- 140%
 - 150%
 
-The app model also recognizes intermediate hardware-safe eccentric percentages up to 150%. Treat 150% as the upper limit and increase only when you understand how the movement feels.
+These percentages configure Echo eccentric load. They are not percentages of your PR or a combined two-cable weight. Increase conservatively.
 
 ## Mode Notes
 
@@ -80,3 +83,9 @@ The app model also recognizes intermediate hardware-safe eccentric percentages u
 - Echo set summaries include warmup, working, burnout, and peak-weight information when available.
 - Bodyweight exercises use bodyweight and accessory-load handling instead of cable-only controls.
 - If a mode behaves unexpectedly, capture Connection Logs and Machine Diagnostics before filing an issue.
+
+## Modes Versus Workout Flows
+
+**Just Lift is a workout flow, not a separate resistance mode.** Its mode picker offers Old School, Pump, TUT (with Standard/Beast options), and Echo. Single Exercise and routine configuration expose their applicable mode controls, including Eccentric Only.
+
+Fixed resistance is entered **per cable**. A rep target, AMRAP (as many reps as possible), and a duration are set-ending choices, not resistance modes. AMRAP does not automatically stop merely because a rep target was reached. Bodyweight exercises use timed sets instead of cable-mode configuration.

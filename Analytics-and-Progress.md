@@ -1,12 +1,12 @@
 # Analytics And Progress
 
-Analytics turns workout history into progress views, PRs, readiness, and training feedback.
+Analytics turns workout history into progress views, PRs, readiness, and training feedback. Select the correct profile before reviewing your results. See [[What's New]] for release availability of newer features.
 
 ## Main Analytics Areas
 
 The bottom navigation includes **Analytics** and **Smart Insights**.
 
-Analytics includes:
+Open **Analytics** and choose **Dashboard**, **Progress**, or **History**. Analytics includes:
 
 - Workout history.
 - Progress views.
@@ -21,7 +21,7 @@ Smart Insights includes:
 - Muscle-group and weekly-volume analysis.
 - Time-of-day average-intensity analysis.
 
-v0.9.1 includes Smart Insights correctness fixes for timestamp refreshes, clock-sensitive recomputation, weekly-volume calculations, muscle taxonomy, readiness cutoffs, and high-priority insight behavior.
+Suggestions depend on recorded history and available measurements; missing data is not proof that you are fully recovered.
 
 ## History
 
@@ -47,7 +47,7 @@ Project Phoenix tracks PRs by exercise and mode. PRs include:
 - Combined, concentric, and eccentric phases where supported.
 - Cable-aware display so per-cable and total-load semantics stay consistent.
 
-Routine exercises can use **% of PR** targets when a PR exists. v0.9.1 includes fixes for dynamic percent-of-PR routine weights and saved fallback snapshots.
+Routine exercises can use **% of PR** targets. Their scaling basis can be max-weight PR, max-volume PR, or estimated 1RM. A profile-specific exercise training baseline can be used as fallback when no matching PR exists. A training baseline is not itself a personal record.
 
 ## Exercise Detail And 1RM
 
@@ -60,6 +60,16 @@ Exercise detail pages show:
 - A path to VBT-based 1RM assessment when connected to the trainer.
 
 The **Assess 1RM** Launch Pad action opens a picker-based assessment flow. Exercise detail can also start assessment for a specific exercise.
+
+### Understand The Numbers
+
+Rep-based estimated 1RM, velocity-estimated 1RM, and actual max-weight PRs are different measurements. Do not treat one as a tested maximum or relabel it as another. Trainer weight is **per cable** unless explicitly labeled total; compare like-for-like exercises, modes, and units.
+
+Exercise Insights are also available from **Profile** after choosing an exercise. The assessment flow needs suitable trainer connection and measurements; an estimate is not a requirement to attempt a maximal lift.
+
+### Polar Session Data (Where Available)
+
+A session with recorded Polar H10 data can show heart-rate and movement summaries. Recovery measurements appear only when their observation window completed; missing values are not zero. These are training measurements, not clinical assessments. They stay local or in file backups, not Phoenix Portal. See [[Integrations-and-Sync]] before moving devices.
 
 ## Readiness And Smart Suggestions
 
@@ -74,6 +84,6 @@ Treat suggestions as training context, not medical advice.
 
 ## Badges And Gamification
 
-Settings can enable or disable gamification. When enabled, the Badges screen shows achievements and streak-style progress.
+**Profile → Workout Behavior** can enable or disable gamification. When enabled, the Badges screen shows achievements and streak-style progress.
 
 Backups include earned badges, streak history, and gamification stats so they can be restored with the rest of your data.

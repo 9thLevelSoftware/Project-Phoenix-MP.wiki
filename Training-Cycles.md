@@ -64,3 +64,18 @@ Rest days can be skipped. Workout days can be started when they have a valid rou
 When you finish a cycle workout, the app records the completed day. Cycle progress can advance through days and wrap across repeated cycles.
 
 If a routine has resumable progress, Project Phoenix can ask whether to resume or restart before entering the workout.
+
+## Training Max And Progression
+
+Some templates and progression rules depend on a training max for each exercise in the current profile. If you see **Training max not set**, choose **Set training max** and review the requested exercises. Weekly training-max increases are skipped for an exercise until that profile has a training max for it.
+
+Training max/baseline inputs are separate from personal-record history. For cable exercises, enter per-cable values and review the resulting routine loads before starting. A missing training max is not a reason to invent a PR.
+
+## Changes From Another Device
+
+If you see **Cycle changed on another device**, the server had a newer version. The app preserves your local version for a decision:
+
+- **Save local copy** keeps the local version as a separate inactive cycle.
+- **Keep server version** accepts the newer server version rather than keeping the local draft as another cycle.
+
+Review which cycle is active after resolving the conflict. Avoid editing the same cycle on two devices simultaneously when possible.
